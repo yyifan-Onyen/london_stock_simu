@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伦敦股市虚拟交易平台 | LSE Virtual Trading</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>🇬🇧 伦敦证券交易所 - 虚拟交易平台</h1>
+            <p class="subtitle">London Stock Exchange Virtual Trading Platform</p>
+            <div id="last-update">最后更新: <span id="update-time">--</span></div>
+        </header>
+
+        <!-- 投资组合概览 -->
+        <section class="portfolio-overview">
+            <h2>投资组合概览</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">总资产 Total Value</div>
+                    <div class="stat-value" id="total-value">£0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">现金 Cash</div>
+                    <div class="stat-value" id="cash-balance">£0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">持仓市值 Holdings</div>
+                    <div class="stat-value" id="holdings-value">£0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">盈亏 P&L</div>
+                    <div class="stat-value" id="profit-loss">£0.00</div>
+                </div>
+            </div>
+            <button id="reset-btn" class="btn-reset">重置账户 Reset Portfolio</button>
+        </section>
+
+        <!-- 股票市场 -->
+        <section class="market-section">
+            <h2>市场行情 Market Quotes</h2>
+            <div class="refresh-controls">
+                <button id="refresh-btn" class="btn-refresh">刷新数据 Refresh</button>
+                <label class="auto-refresh">
+                    <input type="checkbox" id="auto-refresh" checked>
+                    自动刷新 (10秒)
+                </label>
+            </div>
+            <div id="stocks-grid" class="stocks-grid">
+                <!-- 股票卡片将动态加载 -->
+            </div>
+        </section>
+
+        <!-- 我的持仓 -->
+        <section class="holdings-section">
+            <h2>我的持仓 My Holdings</h2>
+            <div id="holdings-list">
+                <p class="empty-message">暂无持仓</p>
+            </div>
+        </section>
+
+        <!-- 交易历史 -->
+        <section class="transactions-section">
+            <h2>交易历史 Transaction History</h2>
+            <div id="transactions-list">
+                <p class="empty-message">暂无交易记录</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 交易模态框 -->
+    <div id="trade-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">交易</h3>
+            <div class="modal-body">
+                <div class="stock-info">
+                    <h4 id="modal-stock-name">Stock Name</h4>
+                    <p id="modal-stock-symbol">Symbol</p>
+                    <p class="current-price">当前价格: <span id="modal-stock-price">£0.00</span></p>
+                </div>
+                <div class="trade-form">
+                    <div class="form-group">
+                        <label>交易类型 Action</label>
+                        <div class="btn-group">
+                            <button class="btn-buy active" data-action="buy">买入 Buy</button>
+                            <button class="btn-sell" data-action="sell">卖出 Sell</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shares-input">股数 Shares</label>
+                        <input type="number" id="shares-input" min="1" value="100" step="1">
+                    </div>
+                    <div class="form-group">
+                        <div class="trade-summary">
+                            <p>交易金额: <span id="trade-amount">£0.00</span></p>
+                            <p>可用现金: <span id="available-cash">£0.00</span></p>
+                        </div>
+                    </div>
+                    <button id="execute-trade-btn" class="btn-execute">确认交易 Execute Trade</button>
+                    <div id="trade-message" class="trade-message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
